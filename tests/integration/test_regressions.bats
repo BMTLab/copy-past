@@ -189,6 +189,7 @@ bats_test_function --description "copy --no-auto -- -n writes -n" \
   mkdir -p -- "${link_directory}"
   ln -s -- "${COPY_PAST_ROOT}/copy.sh" "${link_directory}/copy"
   ln -s -- "${COPY_PAST_ROOT}/past.sh" "${link_directory}/past"
+
   set_clipboard 'old '
   printf '%s' 'new' >"${payload_path}"
 

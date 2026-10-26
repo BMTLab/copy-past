@@ -243,6 +243,7 @@ done
 
   # Act
   run --separate-stderr run_snippet 'printf "%s" "x" | copy --debug --no-auto'
+
   while IFS= read -r line; do
     if [[ ! "${line}" =~ ^\[copy\ debug\]\ event=[a-zA-Z0-9_-]+(\ |$) ]]; then
       malformed_lines+=("${line}")

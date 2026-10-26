@@ -41,6 +41,7 @@ function print_snippet_prelude() {
   for script_name in "$@"; do
     printf 'source "$1/%s"\n' "${script_name}"
   done
+
   printf '%s\n' 'shift' 'set -o nounset -o pipefail' 'shopt -s inherit_errexit'
 }
 
@@ -228,6 +229,7 @@ function run_in_terminal() {
   prelude="$(print_snippet_prelude copy.sh)"
   bash_path="$(command -v bash)"
   printf '%s\0' "${COPY_PAST_ROOT}" "$@" >"${BATS_TEST_TMPDIR}/terminal_values"
+
   {
     printf '#!%s\n' "${bash_path}"
     printf '%s\n' \
@@ -236,6 +238,7 @@ function run_in_terminal() {
       "${prelude}" \
       "${snippet}"
   } >"${snippet_path}"
+
   chmod +x "${snippet_path}"
 
   if [[ "${OSTYPE}" == darwin* ]]; then

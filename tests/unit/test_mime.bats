@@ -258,6 +258,7 @@ function json_detection_reads_the_payload() {
   if ! command -v jq >/dev/null 2>&1; then
     skip 'jq not installed; JSON detection needs it'
   fi
+
   printf '%b' "${payload}" >"${payload_path}"
 
   # Act
@@ -308,6 +309,7 @@ bats_test_function \
   if ! command -v jq >/dev/null 2>&1; then
     skip 'jq not installed; JSON detection needs it'
   fi
+
   {
     printf ' \t\r\n'
     printf '%10000s' ''

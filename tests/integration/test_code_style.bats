@@ -177,12 +177,15 @@ function header_keeps_the_keys_in_order() {
       fi
     done
   done
+
   printf -v header_list '%s|' "${header_keys[@]}"
+
   for key in "${rule_keys[@]}"; do
     if [[ "|${header_list}" == *"|${key}|"* ]]; then
       keys_in_rule_order+=("${key}")
     fi
   done
+
   printf -v rule_list '%s|' "${keys_in_rule_order[@]}"
 
   # Assert

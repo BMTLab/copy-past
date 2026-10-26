@@ -220,6 +220,7 @@ function __cp_debug() {
   fi
 
   shift 2
+
   for field in "$@"; do
     key="${field%%=*}"
     value="${field#*=}"
@@ -439,6 +440,7 @@ function __cp_sniff_mime() {
   magic_hex="$(LC_ALL=C command od -An -tx1 -N 16 -- "${payload_path}")" \
     || return
   magic_hex="${magic_hex//[[:space:]]/}"
+
   case "${magic_hex}" in
     89504e47*) _mime_type_ref='image/png' ;;
     ffd8ff*) _mime_type_ref='image/jpeg' ;;
@@ -447,6 +449,7 @@ function __cp_sniff_mime() {
     52494646????????57454250*) _mime_type_ref='image/webp' ;;
     *) _mime_type_ref='' ;;
   esac
+
   if [[ -n "${_mime_type_ref}" ]]; then
     return 0
   fi
@@ -587,6 +590,7 @@ function __cp_resolve_past() {
   if [[ "${BASH_SOURCE[0]}" == */* ]]; then
     script_directory="${BASH_SOURCE[0]%/*}"
   fi
+
   for past_path in "${script_directory:-/}/past.sh" "${script_directory:-/}/past"; do
     if [[ -r "${past_path}" ]]; then
       _past_command_ref=(command bash "${past_path}")
@@ -899,6 +903,7 @@ function __cp_resolve_backend() {
   if ((detect_status == COPY_ERR_USAGE)); then
     return "${detect_status}"
   fi
+
   if ((detect_status != 0)); then
     __cp_fail "${COPY_ERR_NO_BACKEND}" 'no clipboard backend found' \
       'install wl-clipboard, xclip or xsel' \
@@ -1089,11 +1094,13 @@ function __cp_capture_prelude() {
   local -ir should_append="$2"
 
   _prelude_path_ref=''
+
   if ((! should_append)); then
     return 0
   fi
 
   _prelude_path_ref="$(command mktemp -t copy-append.XXXXXX)" || return
+
   if ! __cp_read_clipboard >"${_prelude_path_ref}"; then
     command rm -f -- "${_prelude_path_ref}"
     _prelude_path_ref=''
@@ -1125,6 +1132,7 @@ function __cp_stream_with_prelude() {
   if [[ -n "${prelude_path}" ]]; then
     command cat -- "${prelude_path}" || return
   fi
+
   command cat
 }
 
@@ -1255,6 +1263,7 @@ function __cp_copy() {
 
   __cp_init_options options
   __cp_parse_arguments options positional "$@" || return
+
   if ((options['should_show_help'])); then
     __cp_usage
 
@@ -1297,6 +1306,7 @@ function __cp_copy() {
   # --append saves the clipboard first, to put the new text after it.
   __cp_capture_prelude "${prelude_path_name}" "${options['should_append']}" \
     || return
+
   if ((options['should_append'])); then
     __cp_debug "${options['is_debug']}" 'prelude-captured' \
       "path=${_copy_prelude_path_ref}"
@@ -1350,6 +1360,7 @@ function copy() {
   if [[ -n "${buffer_path}" ]]; then
     command rm -f -- "${buffer_path}"
   fi
+
   if [[ -n "${prelude_path}" ]]; then
     command rm -f -- "${prelude_path}"
   fi

@@ -178,6 +178,7 @@ function __ps_debug() {
   fi
 
   shift 2
+
   for field in "$@"; do
     key="${field%%=*}"
     value="${field#*=}"
@@ -570,6 +571,7 @@ function __ps_resolve_backend() {
   if ((detect_status == PAST_ERR_USAGE)); then
     return "${detect_status}"
   fi
+
   if ((detect_status != 0)); then
     __ps_fail "${PAST_ERR_NO_BACKEND}" 'no clipboard backend found' \
       'install wl-clipboard, xclip or xsel' \
@@ -652,6 +654,7 @@ function past() {
 
   __ps_init_options options
   __ps_parse_arguments options "$@" || return
+
   if ((options['should_show_help'])); then
     __ps_usage
 
@@ -665,6 +668,7 @@ function past() {
   if __ps_is_binary_mime "${options['mime_type']}"; then
     is_binary_mime=1
   fi
+
   __ps_debug "${options['is_debug']}" 'mime-classified' \
     "is-binary=${is_binary_mime}"
 

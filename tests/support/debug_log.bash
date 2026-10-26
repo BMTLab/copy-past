@@ -21,6 +21,7 @@ function find_debug_event() {
   local line
 
   _event_line_ref=''
+
   while IFS= read -r line; do
     if [[ "${line}" =~ ^\[(copy|past)\ debug\]\ event=([^ ]+) ]] \
       && [[ "${BASH_REMATCH[2]}" == "${event}" ]]; then
@@ -50,6 +51,7 @@ function assert_debug_event() {
   shift
 
   find_debug_event event_line "${event}" "${stderr}"
+
   if [[ -z "${event_line}" ]]; then
     printf 'Expected debug event %q not found.\n' "${event}" >&2
     printf 'Captured stderr:\n%s\n' "${stderr}" >&2
@@ -84,6 +86,7 @@ function refute_debug_event() {
   local event_line
 
   find_debug_event event_line "${event}" "${stderr}"
+
   if [[ -n "${event_line}" ]]; then
     printf 'Unexpected debug event %q found.\n' "${event}" >&2
     printf 'Captured stderr:\n%s\n' "${stderr}" >&2
