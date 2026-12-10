@@ -28,7 +28,7 @@ jobs:
 
     steps:
       - name: ⚙️ Checkout
-        uses: actions/checkout@v7.0.0
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           fetch-depth: 1
           # The job is read-only,
@@ -43,7 +43,7 @@ jobs:
       #   - shellcheck warnings inside `run:` blocks
       - name: 🪝 actionlint via reviewdog
         id: actionlint
-        uses: reviewdog/action-actionlint@v1.72.0
+        uses: reviewdog/action-actionlint@6fb7acc99f4a1008869fa8a0f09cfca740837d9d # v1.72.0
         env:
           # reviewdog uses this token to post inline review comments on pull requests.
           # GitHub Actions exposes the workflow token as `secrets.GITHUB_TOKEN`,

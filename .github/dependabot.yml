@@ -1,9 +1,12 @@
 # .github/dependabot.yml
 #
 # Keeps third-party action versions pinned and up-to-date.
-# We pin actions to an exact major.minor.patch tag in workflow files
-# (e.g. actions/checkout@v7.0.0, not a floating @v7 or @latest),
-# so Dependabot opens a PR once a new version is 3 days old
+# Each workflow file pins an action to the commit of a release,
+# with the version in a comment:
+# actions/checkout@<commit> # v7.0.0, never a tag such as @v7.0.0 or @v7,
+# since a tag can move to other code and a commit cannot.
+# Dependabot opens a PR that moves the commit and the comment together
+# once a new version is 3 days old,
 # and we can review the changelog before adopting it.
 # The cooldown waits those 3 days,
 # since the pins of this public repository reach everyone who clones it.
