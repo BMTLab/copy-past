@@ -3,7 +3,7 @@
 # Runs the bats suite against:
 #   - Linux: Ubuntu 22.04 + Ubuntu 24.04
 #     (different bash versions)
-#   - macOS: macos-14 (Apple Silicon)
+#   - macOS: macos-26 (Apple Silicon), the newest image of GitHub
 # This verifies that the scripts work
 # on the most common dev/CI hosts.
 #
@@ -46,7 +46,7 @@ jobs:
             install: apt
           - os: ubuntu-24.04
             install: apt
-          - os: macos-14
+          - os: macos-26
             install: brew
 
     env:
