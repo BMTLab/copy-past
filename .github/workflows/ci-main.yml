@@ -3,7 +3,7 @@
 # Orchestrates the repository CI.
 # Routes work to reusable workflows:
 #   - ci-lint.yml          : shellcheck + shfmt + custom style gates
-#   - ci-workflow-lint.yml : actionlint via reviewdog, and zizmor
+#   - ci-workflow-lint.yml : actionlint and zizmor
 #   - ci-test.yml          : bats matrix on Linux & macOS,
 #                            across multiple bash versions
 #   - ci-release.yml       : tarball + GitHub Release on version tags
@@ -65,7 +65,6 @@ jobs:
     uses: ./.github/workflows/ci-workflow-lint.yml
     permissions:
       contents: read
-      pull-requests: write # reviewdog posts the findings of actionlint as review comments
 
   test:
     name: 🧪 Tests

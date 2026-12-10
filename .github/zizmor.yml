@@ -7,9 +7,8 @@
 rules:
   # zizmor asks for the `$/` form of a reference to this repository,
   # which GitHub takes since July 2026.
-  # actionlint 1.7.12, the newest release, refuses it
-  # ("is not following the format"), and so does the copy of it
-  # in reviewdog/action-actionlint, so ci-main.yml keeps `./`.
+  # actionlint 1.7.12, the newest release, which CI pins, refuses it
+  # ("is not following the format"), so ci-main.yml keeps `./`.
   # In either form, GitHub reads the reusable workflows that ci-main.yml calls
   # from the commit under test.
   self-repository:
