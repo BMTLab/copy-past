@@ -15,6 +15,9 @@ name: Workflow Lint CI
 on:
   workflow_call:
 
+# A job gets only the permissions that it names itself.
+permissions: {}
+
 jobs:
   workflow-lint:
     name: Workflow Lint
@@ -23,8 +26,7 @@ jobs:
 
     permissions:
       contents: read
-      checks: write
-      pull-requests: write
+      pull-requests: write # reviewdog posts each finding of actionlint as a review comment
 
     steps:
       - name: ⚙️ Checkout

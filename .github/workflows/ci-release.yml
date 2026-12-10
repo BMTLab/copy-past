@@ -21,6 +21,9 @@ on:
         required: true
         type: string
 
+# A job gets only the permissions that it names itself.
+permissions: {}
+
 jobs:
   release:
     name: Release ${{ inputs.version }}
@@ -28,11 +31,9 @@ jobs:
     timeout-minutes: 10
 
     permissions:
-      contents: write
-      # Required by actions/attest-build-provenance@v4
-      # to sign the SLSA attestation through GitHub's OIDC issuer.
-      id-token: write
-      attestations: write
+      contents: write # softprops/action-gh-release creates the release and uploads its files
+      id-token: write # attest-build-provenance signs the SLSA attestation with GitHub's OIDC token
+      attestations: write # attest-build-provenance stores the attestation
 
     env:
       ARCHIVE_NAME: copy-past-${{ inputs.version }}

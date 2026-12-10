@@ -10,6 +10,9 @@ name: Lint & Style CI
 on:
   workflow_call:
 
+# A job gets only the permissions that it names itself.
+permissions: {}
+
 jobs:
   lint:
     name: Lint & Style
@@ -18,8 +21,6 @@ jobs:
 
     permissions:
       contents: read
-      checks: write
-      pull-requests: write
 
     steps:
       - name: ⚙️ Checkout

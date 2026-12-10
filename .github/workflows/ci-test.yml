@@ -26,6 +26,9 @@ name: Tests CI
 on:
   workflow_call:
 
+# A job gets only the permissions that it names itself.
+permissions: {}
+
 jobs:
   bats:
     name: bats / ${{ matrix.os }}
@@ -34,7 +37,6 @@ jobs:
 
     permissions:
       contents: read
-      checks: write
 
     strategy:
       fail-fast: false

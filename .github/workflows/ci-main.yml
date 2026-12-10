@@ -59,23 +59,19 @@ jobs:
     uses: ./.github/workflows/ci-lint.yml
     permissions:
       contents: read
-      checks: write
-      pull-requests: write
 
   workflow-lint:
     name: 🪝 Workflow Lint
     uses: ./.github/workflows/ci-workflow-lint.yml
     permissions:
       contents: read
-      checks: write
-      pull-requests: write
+      pull-requests: write # reviewdog posts the findings of actionlint as review comments
 
   test:
     name: 🧪 Tests
     uses: ./.github/workflows/ci-test.yml
     permissions:
       contents: read
-      checks: write
 
   release:
     name: 🛳️ Release
@@ -89,8 +85,8 @@ jobs:
       && startsWith(github.ref, 'refs/tags/v') }}
     uses: ./.github/workflows/ci-release.yml
     permissions:
-      contents: write
-      id-token: write
-      attestations: write
+      contents: write # creates the GitHub Release and uploads its files
+      id-token: write # signs the attestation of the build provenance with GitHub's OIDC token
+      attestations: write # stores the attestation of the build provenance
     with:
       version: ${{ github.ref_name }}
