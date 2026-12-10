@@ -20,7 +20,6 @@ updates:
     commit-message:
       prefix: chore
       include: scope
-    target-branch: dev
     open-pull-requests-limit: 5
     # Reviewer assignment is handled by .github/CODEOWNERS (`* @BMTLab`):
     # the dependabot `reviewers:` key was retired by GitHub on 2025-08-08
