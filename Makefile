@@ -32,6 +32,8 @@ SHELL       := bash
 BATS        ?= bats
 SHELLCHECK  ?= shellcheck
 SHFMT       ?= shfmt
+ACTIONLINT  ?= actionlint
+ZIZMOR      ?= zizmor
 INSTALL_BIN ?= install
 
 SHFMT_FLAGS      := -i 2 -ci -bn
@@ -112,7 +114,7 @@ endef
 MAKEFLAGS     += --no-print-directory
 
 .PHONY: help info version check-deps \
-        lint format format-check check all \
+        lint lint-workflows format format-check check all \
         test test-verbose test-watch \
         install uninstall reinstall \
         clean demo
@@ -166,7 +168,7 @@ CLIPBOARD_BACKENDS := wl-copy xclip xsel
 # Optional; presence enables the automatic JSON detection in `copy`.
 OPTIONAL_TOOLS     := jq
 # Required only by `make check` / `make test`.
-DEV_TOOLS          := bats shellcheck shfmt xxd
+DEV_TOOLS          := bats shellcheck shfmt xxd actionlint zizmor
 
 check-deps:  ## Check runtime + dev tooling availability
 	@printf '\n  $(C_BOLD)Runtime$(C_RESET)\n'
@@ -231,6 +233,18 @@ lint:  ## Run shellcheck on the scripts and the tests
 	@$(SHELLCHECK) $(SHELLCHECK_FLAGS) $(SCRIPTS) $(TEST_FILES)
 	$(call log_ok,'shellcheck clean')
 
+# actionlint hands each run block of the workflows to shellcheck.
+# zizmor runs its offline audits, which need no token of GitHub,
+# on the workflows and .github/dependabot.yml,
+# with the settings of .github/zizmor.yml;
+# CI runs its online audits too.
+lint-workflows:  ## Run actionlint and zizmor on the GitHub workflows
+	$(call log_step,'actionlint')
+	@$(ACTIONLINT) -shellcheck='$(SHELLCHECK)'
+	$(call log_step,'zizmor')
+	@$(ZIZMOR) --quiet --persona=pedantic --offline .github
+	$(call log_ok,'workflows clean')
+
 format:  ## Apply shfmt formatting in-place
 	$(call log_step,'shfmt -w')
 	@$(SHFMT) $(SHFMT_FLAGS) -w $(SCRIPTS) $(TEST_FILES)
@@ -281,7 +295,7 @@ test-watch:  ## Re-run bats on every change (needs `entr` or `fswatch`)
 # CI gate
 # ════════════════════════════════════════════════════════════════════════
 
-check: lint format-check test  ## Lint + formatting + tests (CI gate)
+check: lint lint-workflows format-check test  ## Lint + workflow lint + formatting + tests (CI gate)
 	@printf '\n  $(C_GREEN)✓ all checks passed$(C_RESET)\n\n'
 
 all: check  ## Alias for `make check`

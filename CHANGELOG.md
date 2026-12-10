@@ -7,8 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `make lint-workflows` runs actionlint and zizmor
+  on the GitHub workflows and `.github/dependabot.yml`.
+
 ### Changed
 
+- `make check` runs `make lint-workflows` too,
+  so it needs actionlint and zizmor.
+  It used to check the shell files and run the tests alone.
 - `make test` runs the test files at the same time
   where GNU parallel is installed,
   and with 16 CPUs or more the tests of each file too;

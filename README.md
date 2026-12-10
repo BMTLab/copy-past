@@ -298,11 +298,12 @@ to a local clipboard service.
 ## Development
 
 ```bash
-make check             # lint + format-check + tests (CI gate)
+make check             # lint + lint-workflows + format-check + tests (CI gate)
 make test              # full bats suite (unit + integration)
 make test-unit         # unit suite only (fast)
 make test-integration  # integration suite only
 make lint              # shellcheck only
+make lint-workflows    # actionlint + zizmor on .github
 make format            # rewrite scripts with shfmt
 make check-deps        # show runtime + dev tooling status
 ```

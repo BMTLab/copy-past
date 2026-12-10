@@ -1,7 +1,8 @@
 # .github/zizmor.yml
 #
 # Settings for zizmor (https://docs.zizmor.sh/configuration/),
-# which ci-workflow-lint.yml runs on every push and pull request.
+# which ci-workflow-lint.yml runs on every push and pull request,
+# and `make lint-workflows` runs with its offline audits.
 
 rules:
   # zizmor asks for the `$/` form of a reference to this repository,
