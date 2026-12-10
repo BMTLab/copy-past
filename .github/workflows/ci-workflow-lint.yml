@@ -43,7 +43,7 @@ jobs:
       #   - shellcheck warnings inside `run:` blocks
       - name: 🪝 actionlint via reviewdog
         id: actionlint
-        uses: reviewdog/action-actionlint@v1.72.0
+        uses: reviewdog/action-actionlint@v1.85.0
         env:
           # reviewdog uses this token to post inline review comments on pull requests.
           # GitHub Actions exposes the workflow token as `secrets.GITHUB_TOKEN`,
