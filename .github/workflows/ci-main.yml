@@ -3,7 +3,7 @@
 # Orchestrates the repository CI.
 # Routes work to reusable workflows:
 #   - ci-lint.yml          : shellcheck + shfmt + custom style gates
-#   - ci-workflow-lint.yml : actionlint via reviewdog
+#   - ci-workflow-lint.yml : actionlint via reviewdog, and zizmor
 #   - ci-test.yml          : bats matrix on Linux & macOS,
 #                            across multiple bash versions
 #   - ci-release.yml       : tarball + GitHub Release on version tags
@@ -21,7 +21,7 @@ on:
       - '**/*.txt'
       - '.gitignore'
       - '.gitattributes'
-      - '.github/dependabot.yml'
+      # .github/dependabot.yml is not here: zizmor audits it.
       - '.github/CODEOWNERS'
       - '.github/ISSUE_TEMPLATE/**'
       - '.github/pull_request_template.md'

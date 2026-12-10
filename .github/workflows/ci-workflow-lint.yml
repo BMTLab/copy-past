@@ -9,6 +9,11 @@
 # We post-process actionlint findings with reviewdog,
 # which annotates each problem inline on the PR diff
 # so reviewers see the issue right next to the offending line.
+#
+# zizmor audits the workflows and .github/dependabot.yml
+# for security mistakes, such as template injection,
+# unpinned actions or broad permissions,
+# with the settings of .github/zizmor.yml.
 
 name: Workflow Lint CI
 
@@ -93,3 +98,34 @@ jobs:
             echo '|------------|--------|'
             printf '| %-10s | %s |\n' 'actionlint' "$mark"
           } >> "$GITHUB_STEP_SUMMARY"
+
+  zizmor:
+    name: zizmor
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: ⚙️ Checkout
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          fetch-depth: 1
+          # The job is read-only,
+          # so we do not need a persisted token.
+          persist-credentials: false
+
+      # The commit of the action pins zizmor itself, by version and digest.
+      # Its online audits run with the token of the job:
+      # they check that each pinned commit belongs to its action
+      # and matches the version in its comment.
+      - name: 🌈 zizmor
+        uses: zizmorcore/zizmor-action@7bb00a7818c4d515db0e8288a84e3d9d643647d0 # v0.10.0-rc1
+        with:
+          # The pedantic persona reports code smells too,
+          # such as a permission without a comment.
+          persona: pedantic
+          # Findings fail the job and show in its log,
+          # without the upload to code scanning.
+          advanced-security: false
