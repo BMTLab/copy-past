@@ -50,6 +50,9 @@ jobs:
             install: brew
 
     env:
+      # The run blocks read the OS of the matrix from here,
+      # since an expression inside a script becomes part of its code.
+      MATRIX_OS: ${{ matrix.os }}
       BATS_VERSION: v1.11.0
       BATS_RESULTS_DIR: ./bats-results
       ### Exit codes
@@ -207,7 +210,7 @@ jobs:
           # without expanding individual log groups.
           bash_version="$(bash --version | head -n1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n1)"
           bats_version="$(bats --version | awk '{print $NF}')"
-          echo "::notice title=Environment (${{ matrix.os }})::bash ${bash_version}, bats ${bats_version}"
+          echo "::notice title=Environment (${MATRIX_OS})::bash ${bash_version}, bats ${bats_version}"
 
 # endregion
 
@@ -272,7 +275,7 @@ jobs:
               echo "::notice title=bats::${skipped} of ${total} tests skipped (shfmt/shellcheck style checks are covered by the Lint job)"
             fi
 
-            echo "::notice title=bats (${{ matrix.os }})::${total} tests passed (${skipped} skipped)"
+            echo "::notice title=bats (${MATRIX_OS})::${total} tests passed (${skipped} skipped)"
           else
             echo "::warning title=bats::No JUnit XML produced; verify the suite actually ran"
           fi
@@ -384,12 +387,11 @@ jobs:
         env:
           ARTIFACT_URL: ${{ steps.upload-results.outputs.artifact-url }}
         run: |
-          echo "::notice title=Artifact (${{ matrix.os }})::bats results: ${ARTIFACT_URL}"
+          echo "::notice title=Artifact (${MATRIX_OS})::bats results: ${ARTIFACT_URL}"
 
       - name: 📊 Summary
         if: ${{ always() }}
         env:
-          MATRIX_OS: ${{ matrix.os }}
           ARTIFACT_URL: ${{ steps.upload-results.outputs.artifact-url }}
           ARTIFACT_ID: ${{ steps.upload-results.outputs.artifact-id }}
           ARTIFACT_DIGEST: ${{ steps.upload-results.outputs.artifact-digest }}
