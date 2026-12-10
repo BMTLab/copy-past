@@ -16,7 +16,7 @@ permissions: {}
 jobs:
   lint:
     name: Lint & Style
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
 
     permissions:
@@ -38,7 +38,7 @@ jobs:
 # region Install tooling
 
       # Pin tool versions:
-      # apt bash is recent enough on ubuntu-latest, so it stays.
+      # apt bash is recent enough on ubuntu-26.04, so it stays.
       # shellcheck and shfmt do not come from apt:
       # its versions are older and report or write some lines
       # otherwise than the maintainer's, so CI takes the release binary
