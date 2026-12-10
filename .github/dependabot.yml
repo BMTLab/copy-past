@@ -3,8 +3,10 @@
 # Keeps third-party action versions pinned and up-to-date.
 # We pin actions to an exact major.minor.patch tag in workflow files
 # (e.g. actions/checkout@v7.0.0, not a floating @v7 or @latest),
-# so Dependabot opens a PR whenever a new version is released
+# so Dependabot opens a PR once a new version is 3 days old
 # and we can review the changelog before adopting it.
+# The cooldown waits those 3 days,
+# since the pins of this public repository reach everyone who clones it.
 
 version: 2
 
@@ -13,6 +15,8 @@ updates:
     directory: '/'
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 3
     commit-message:
       prefix: chore
       include: scope
