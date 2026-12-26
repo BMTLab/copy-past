@@ -195,6 +195,28 @@ function run_with_time_limit() {
   return "${command_status}"
 }
 
+#######################################
+# Run a program twice in a loop of bash, which prints a line after each pass.
+#
+# The loop has a session of its own, so a signal to its group stays away from bats.
+# bats may run with SIGINT ignored, where no bash that it starts could trap it,
+# so the loop starts with the default of SIGINT.
+# macOS has neither setsid nor the --default-signal of GNU env, so perl does both.
+#
+# Arguments:
+#   $@: The program and its arguments.
+#
+# Inputs:
+#   The stdin of the program.
+#
+# Returns:
+#   The status of the loop, 130 when SIGINT ended it.
+#######################################
+function run_twice_in_a_loop() {
+  perl -MPOSIX -e '$SIG{INT} = "DEFAULT"; setsid() > 0 or die "no session: $!"; exec @ARGV' \
+    bash -c 'for pass in 1 2; do "$@"; printf "after pass %s\n" "${pass}"; done' _ "$@"
+}
+
 # endregion A new bash
 
 # region A terminal

@@ -200,6 +200,27 @@ EOF
   chmod +x "${FAKE_BIN}/wl-copy"
 }
 
+#######################################
+# Replace wl-copy and wl-paste with programs during which the user presses Ctrl+C:
+# each sends SIGINT to every process of its group, as a terminal does.
+# A test gives that group a session of its own, as run_twice_in_a_loop does,
+# or the signal would reach bats too.
+#
+# Globals:
+#   FAKE_BIN: read.
+#######################################
+function install_interrupted_wl_clipboard() {
+  local name
+
+  for name in wl-copy wl-paste; do
+    cat >"${FAKE_BIN}/${name}" <<'EOF'
+#!/usr/bin/env bash
+kill -INT 0
+EOF
+    chmod +x "${FAKE_BIN}/${name}"
+  done
+}
+
 # endregion Backend switches
 
 ### End

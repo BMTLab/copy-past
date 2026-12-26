@@ -122,6 +122,19 @@ function setup() {
   [[ "${stderr}" == *'copy: internal error at line '*'(status 1): command rm'* ]]
 }
 
+# Regression: copy ended with an exit of 130, and the loop started its next pass.
+@test "Ctrl+C ends copy run as a program and the loop of bash around it" {
+  # Arrange
+  install_interrupted_wl_clipboard
+
+  # Act
+  run --separate-stderr run_twice_in_a_loop "${COPY_PAST_ROOT}/copy.sh" 'text'
+
+  # Assert
+  ((status == 130))
+  [[ -z "${output}" ]]
+}
+
 # endregion copy
 
 # region past
@@ -180,6 +193,19 @@ function setup() {
   # Assert
   ((status == PAST_ERR_NO_BACKEND))
   [[ "${stderr}" == *'no clipboard backend found'* ]]
+}
+
+# Regression: past ended with an exit of 130, and the loop started its next pass.
+@test "Ctrl+C ends past run as a program and the loop of bash around it" {
+  # Arrange
+  install_interrupted_wl_clipboard
+
+  # Act
+  run --separate-stderr run_twice_in_a_loop "${COPY_PAST_ROOT}/past.sh"
+
+  # Assert
+  ((status == 130))
+  [[ -z "${output}" ]]
 }
 
 # endregion past

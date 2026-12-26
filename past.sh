@@ -697,7 +697,9 @@ if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
   set -o errexit -o nounset -o pipefail -o errtrace
   shopt -s inherit_errexit
   trap '__ps_internal_error "$?" "${LINENO}" "${BASH_COMMAND}"' ERR
-  trap 'exit 130' INT
+  # At Ctrl+C, past ends by the signal itself, so that a loop of bash around it ends too:
+  # after an exit with 130, that loop would start its next pass.
+  trap 'trap - INT; kill -INT "$$"' INT
   trap 'exit 143' TERM
 
   past "$@"

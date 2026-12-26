@@ -24,6 +24,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   It used to run the tests one by one,
   as `make test BATS_JOBS='--jobs 1'` still does.
 
+### Fixed
+
+- Ctrl+C also ends a loop of bash around the program copy or past,
+  which used to go on with its next pass.
+  `$?` stays 130, and a parent that reads the status itself
+  sees that SIGINT ended the program.
+
 ## [3.0.0] - 2026-10-21
 
 copy and past now follow the shell style of BMTLab,
