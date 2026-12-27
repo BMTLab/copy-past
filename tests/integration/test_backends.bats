@@ -19,6 +19,10 @@ bats_require_minimum_version 1.11.0
 
 load '../support/test_helper.bash'
 
+#######################################
+# Give each test the stand-ins of the clipboard programs, those of xclip and xsel too,
+# and load copy and past.
+#######################################
 function setup() {
   setup_fake_backends
   load_scripts
