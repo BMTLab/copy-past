@@ -332,7 +332,7 @@ tests/
     ├── test_features.bats        # append / trim / json / image / auto-detect
     ├── test_debug_flag.bats      # --debug end-to-end coverage
     ├── test_backends.bats        # per-backend feature matrix
-    ├── test_roundtrip.bats       # copy → past byte fidelity
+    ├── test_roundtrip.bats       # copy -> past byte fidelity
     ├── test_regressions.bats     # historical bug-fix pins
     └── test_code_style.bats      # bash -n / shellcheck / shfmt / header card
 ```

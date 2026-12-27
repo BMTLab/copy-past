@@ -93,7 +93,7 @@ endif
 
 # ─── Reusable log helpers (callable via $(call ...)) ───────────────────────
 define log_step
-	@printf '  $(C_CYAN)→$(C_RESET) %s\n' $(1)
+	@printf '  $(C_CYAN)->$(C_RESET) %s\n' $(1)
 endef
 
 define log_ok
@@ -280,10 +280,10 @@ test-integration:  ## Run integration tests only
 
 test-watch:  ## Re-run bats on every change (needs `entr` or `fswatch`)
 	@if command -v entr > /dev/null 2>&1; then \
-		printf '  $(C_CYAN)→$(C_RESET) watching with entr (Ctrl-C to stop)\n'; \
+		printf '  $(C_CYAN)->$(C_RESET) watching with entr (Ctrl-C to stop)\n'; \
 		find $(SCRIPTS) tests -type f | entr -c $(BATS) $(BATS_JOBS) -r tests/; \
 	elif command -v fswatch > /dev/null 2>&1; then \
-		printf '  $(C_CYAN)→$(C_RESET) watching with fswatch (Ctrl-C to stop)\n'; \
+		printf '  $(C_CYAN)->$(C_RESET) watching with fswatch (Ctrl-C to stop)\n'; \
 		fswatch -o $(SCRIPTS) tests | xargs -n1 -I{} $(BATS) $(BATS_JOBS) -r tests/; \
 	else \
 		printf '  $(C_RED)✗$(C_RESET) need `entr` or `fswatch` for watch mode\n' >&2; \
@@ -311,21 +311,21 @@ install:  ## Install copy/past into $(BIN_DIR) ($(INSTALL_MODE) mode)
 		printf '  $(C_YELLOW)!$(C_RESET) clipboard backends are unusual on Windows; consider WSL\n'; \
 	fi
 	@if [ ! -d '$(BIN_DIR)' ]; then \
-		printf '  $(C_CYAN)→$(C_RESET) creating %s\n' '$(BIN_DIR)'; \
+		printf '  $(C_CYAN)->$(C_RESET) creating %s\n' '$(BIN_DIR)'; \
 		$(SUDO) mkdir -p '$(BIN_DIR)'; \
 	fi
 	@chmod +x $(SCRIPTS)
 	@case '$(INSTALL_MODE)' in \
 		symlink) \
-			printf '  $(C_CYAN)→$(C_RESET) symlinking copy.sh → %s/copy\n' '$(BIN_DIR)'; \
+			printf '  $(C_CYAN)->$(C_RESET) symlinking copy.sh -> %s/copy\n' '$(BIN_DIR)'; \
 			$(SUDO) ln -sf '$(CURDIR)/copy.sh' '$(BIN_DIR)/copy'; \
-			printf '  $(C_CYAN)→$(C_RESET) symlinking past.sh → %s/past\n' '$(BIN_DIR)'; \
+			printf '  $(C_CYAN)->$(C_RESET) symlinking past.sh -> %s/past\n' '$(BIN_DIR)'; \
 			$(SUDO) ln -sf '$(CURDIR)/past.sh' '$(BIN_DIR)/past'; \
 			;; \
 		copy) \
-			printf '  $(C_CYAN)→$(C_RESET) copying copy.sh → %s/copy\n' '$(BIN_DIR)'; \
+			printf '  $(C_CYAN)->$(C_RESET) copying copy.sh -> %s/copy\n' '$(BIN_DIR)'; \
 			$(SUDO) $(INSTALL_BIN) -m 0755 copy.sh '$(BIN_DIR)/copy'; \
-			printf '  $(C_CYAN)→$(C_RESET) copying past.sh → %s/past\n' '$(BIN_DIR)'; \
+			printf '  $(C_CYAN)->$(C_RESET) copying past.sh -> %s/past\n' '$(BIN_DIR)'; \
 			$(SUDO) $(INSTALL_BIN) -m 0755 past.sh '$(BIN_DIR)/past'; \
 			;; \
 		*) \
@@ -345,7 +345,7 @@ uninstall:  ## Remove copy/past from $(BIN_DIR)
 	@for f in copy past; do \
 		target='$(BIN_DIR)'/"$$f"; \
 		if [ -e "$$target" ] || [ -L "$$target" ]; then \
-			printf '  $(C_CYAN)→$(C_RESET) removing %s\n' "$$target"; \
+			printf '  $(C_CYAN)->$(C_RESET) removing %s\n' "$$target"; \
 			$(SUDO) rm -f "$$target"; \
 		else \
 			printf '  $(C_DIM)·$(C_RESET) %s (not present)\n' "$$target"; \
