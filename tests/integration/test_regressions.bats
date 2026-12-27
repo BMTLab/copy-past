@@ -78,7 +78,7 @@ function setup() {
 
   # Assert: the capture ends long before the process left behind.
   ((status == 0))
-  [[ "${output}" =~ ^[0-9]+$ ]]
+  [[ "${output}" =~ ^[[:digit:]]+$ ]]
   ((output < 5))
   [[ "$(print_clipboard)" == 'data' ]]
 }

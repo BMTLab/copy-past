@@ -191,7 +191,7 @@ function header_keeps_the_keys_in_order() {
   # Assert
   [[ "${header_list}" == "${rule_list}" ]]
   [[ "${header_list}" == 'Usage|'*'Exit codes|'* ]]
-  [[ "${header_lines[-1]}" =~ ^#\ Version:\ [0-9]+\.[0-9]+\.[0-9]+$ ]]
+  [[ "${header_lines[-1]}" =~ ^#\ Version:\ [[:digit:]]+\.[[:digit:]]+\.[[:digit:]]+$ ]]
 }
 
 #######################################

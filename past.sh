@@ -361,7 +361,7 @@ function __ps_read_wl_paste() {
   status_text="${captured##*x}"
   captured="${captured%x*}"
 
-  if [[ ! "${status_text}" =~ ^[0-9]+$ ]] || ((status_text != 0)); then
+  if [[ ! "${status_text}" =~ ^[[:digit:]]+$ ]] || ((status_text != 0)); then
     return "${PAST_ERR_BACKEND_FAILED}"
   fi
 
