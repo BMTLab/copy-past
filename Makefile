@@ -371,5 +371,3 @@ demo:  ## Round-trip demo (writes & reads via the local scripts)
 	@printf '%s' 'hello copy-past' | bash copy.sh
 	@printf '    $(C_DIM)$$ bash past.sh$(C_RESET)\n'
 	@printf '    '; bash past.sh; printf '\n\n'
-
-### End of file
