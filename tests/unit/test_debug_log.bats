@@ -62,5 +62,3 @@ function setup() {
   # Assert
   [[ "${stderr}" == '[past debug] event=p-event k=v' ]]
 }
-
-### End

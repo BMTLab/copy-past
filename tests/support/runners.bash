@@ -285,5 +285,3 @@ function run_copy_in_terminal() {
 }
 
 # endregion A terminal
-
-### End

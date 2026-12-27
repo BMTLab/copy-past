@@ -302,5 +302,3 @@ for option_name in --append --trim; do
 done
 
 # endregion Options that do not fit together
-
-### End

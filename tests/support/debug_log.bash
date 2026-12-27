@@ -94,5 +94,3 @@ function refute_debug_event() {
     return 1
   fi
 }
-
-### End

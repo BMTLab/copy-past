@@ -497,5 +497,3 @@ done
 }
 
 # endregion The check of the options
-
-### End

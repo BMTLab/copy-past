@@ -141,5 +141,3 @@ bats_test_function \
 }
 
 # endregion Constants
-
-### End

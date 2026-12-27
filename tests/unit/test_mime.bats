@@ -369,5 +369,3 @@ bats_test_function \
 }
 
 # endregion Backends with a MIME type
-
-### End

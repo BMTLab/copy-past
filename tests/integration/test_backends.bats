@@ -284,5 +284,3 @@ bats_test_function \
   -- past_reads_the_way_of_its_backend xsel direct-exec
 
 # endregion The newline fix of wl-paste
-
-### End

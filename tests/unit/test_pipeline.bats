@@ -121,5 +121,3 @@ function setup() {
 }
 
 # endregion __cp_stream_with_prelude
-
-### End

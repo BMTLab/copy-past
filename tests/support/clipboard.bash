@@ -60,5 +60,3 @@ function print_hex() {
 function print_clipboard_hex() {
   print_hex <"${FAKE_CLIPBOARD_FILE}"
 }
-
-### End

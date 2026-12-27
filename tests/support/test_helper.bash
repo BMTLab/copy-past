@@ -14,5 +14,3 @@ source "${SUPPORT_DIRECTORY}/clipboard.bash"
 source "${SUPPORT_DIRECTORY}/runners.bash"
 # shellcheck source=debug_log.bash
 source "${SUPPORT_DIRECTORY}/debug_log.bash"
-
-### End

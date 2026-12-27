@@ -139,5 +139,3 @@ for handler_sample in 'copy.sh|__cp_internal_error|copy|COPY_ERR_INTERNAL' \
     --description "${handler_name} passes on the 70 of a subshell that reported" \
     -- status_passes_on_silently "${script_name}" "${handler_name}" helper 70
 done
-
-### End

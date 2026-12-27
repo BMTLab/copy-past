@@ -73,5 +73,3 @@ bats_test_function \
   ((status == 0))
   [[ "${output}" == 'x' ]]
 }
-
-### End

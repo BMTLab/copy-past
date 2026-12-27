@@ -106,5 +106,3 @@ done
 }
 
 # endregion __cp_trim_whitespace
-
-### End

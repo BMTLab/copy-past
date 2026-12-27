@@ -222,5 +222,3 @@ EOF
 }
 
 # endregion Backend switches
-
-### End

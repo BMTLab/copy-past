@@ -296,5 +296,3 @@ bats_test_function \
   -- arguments_win_over_stdin 'old argument' --append
 
 # endregion copy takes its arguments over stdin
-
-### End

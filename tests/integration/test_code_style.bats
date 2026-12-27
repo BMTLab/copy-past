@@ -238,7 +238,7 @@ function exit_codes_are_documented() {
 }
 
 #######################################
-# Check that a script ends with the execution guard and ### End.
+# Check that a script ends with the execution guard.
 #
 # Arguments:
 #   1: The file name of the script.
@@ -253,8 +253,7 @@ function script_ends_with_the_guard() {
   # Act: the last lines are the input.
 
   # Assert
-  [[ "${lines[-1]}" == '### End' ]]
-  [[ "${lines[-3]}" == '# endregion Execution guard' ]]
+  [[ "${lines[-1]}" == '# endregion Execution guard' ]]
   grep -qxF 'if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then' "${script_path}"
 }
 
@@ -277,8 +276,6 @@ for script_name in copy.sh past.sh; do
     --description "${script_name} names each exit code in its header, help and README" \
     -- exit_codes_are_documented "${script_name}"
   bats_test_function \
-    --description "${script_name} ends with the execution guard and ### End" \
+    --description "${script_name} ends with the execution guard" \
     -- script_ends_with_the_guard "${script_name}"
 done
-
-### End

@@ -256,5 +256,3 @@ done
 }
 
 # endregion The format of a line
-
-### End
