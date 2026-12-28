@@ -104,7 +104,8 @@ Options:
                         (text only).
       --type MIME       Set the clipboard MIME type explicitly
                         (e.g., application/json, image/png, text/html).
-                        Implies --raw for non-text types.
+                        ANSI codes are still removed, which damages
+                        binary data: use --image for an image.
                         Always wins over auto-detection.
   -j, --json            Shortcut for --type application/json --raw;
                         trusts the user without parsing the payload.
@@ -112,7 +113,7 @@ Options:
                         (jpg, jpeg, webp, gif, svg are also accepted).
                         Implies --raw.
       --no-auto         Disable the always-on auto-detection
-                        and copy the payload as text/plain.
+                        and copy the payload as text.
   -d, --debug, --verbose
                         Print structured debug events on stderr
                         (lines prefixed with '[copy debug]').
@@ -125,10 +126,11 @@ Settings:
 
 Exit codes:
   0   success
-  1   COPY_ERR_GENERAL: a general error, such as no past for --append
+  1   COPY_ERR_GENERAL: a general error, such as no temporary file
   2   COPY_ERR_USAGE: an unknown option, a bad value, or no input
   3   COPY_ERR_NO_BACKEND: no clipboard backend found
-  4   COPY_ERR_BACKEND_FAILED: the clipboard backend failed
+  4   COPY_ERR_BACKEND_FAILED: the clipboard backend failed,
+      or --append found no past
   5   COPY_ERR_TYPE_MISMATCH: options that do not fit together,
       or a MIME type that the backend cannot take
   70  COPY_ERR_INTERNAL: a bug in copy
@@ -141,7 +143,7 @@ Examples:
   echo '  spaced  ' | copy --trim     # Copies: spaced
   cat data.json | copy                # Auto-detected as application/json
   cat data.json | copy -j             # Same, explicit (no jq parse)
-  cat data.json | copy --no-auto      # Force text/plain
+  cat data.json | copy --no-auto      # Copied as text
   cat picture.png | copy              # Auto-detected as image/png
   grim -g "$(slurp)" - | copy --image # Screenshot in clipboard (explicit)
 EOF
@@ -418,7 +420,7 @@ function __cp_is_json_shaped() {
 #   47 49 46 38           GIF, as GIF8
 #   42 4D                 BMP, as BM
 #   52 49 46 46 .. WEBP   WebP, a RIFF container with WEBP at byte 8
-# Plain text never starts with them, so they are never wrong.
+# BM and GIF8 are letters, so text that starts with them is taken for an image too.
 # Then JSON: the first character that is not whitespace is { or [,
 # and jq parses the whole payload.
 # Without jq the payload stays text, since shell code, logs
