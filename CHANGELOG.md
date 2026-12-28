@@ -7,7 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-12-28
+
+copy and past work as in 3.0.0, apart from Ctrl+C in a loop.
+The README is corrected, and names the known limits of copy.
+
 ### Added
+
+- The README tells how to install a release, check it, update and remove it,
+  and names `--debug` in the tables of the options.
 
 - `make lint-workflows` runs actionlint and zizmor
   on the GitHub workflows and `.github/dependabot.yml`.
@@ -32,6 +40,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   sees that SIGINT ended the program.
 - The Makefile runs under GNU make 3.81, the `make` of macOS, again.
   Each target, `make install` too, used to end with an error there.
+- `make help` writes its colors to a terminal alone.
+  It used to write them into a pipe and a file too, unless `NO_COLOR` was set.
+- The README said that `make install` links into `/usr/local/bin` with sudo.
+  It installs into `~/.local/bin`, without sudo.
+- The README set `COPY_PAST_BACKEND` for `ls` in place of `copy` in its example.
+- The README said that text is never taken for an image.
+  Text that starts with `BM` or `GIF8` is: copy it with `--no-auto`.
+- `copy --help` said that `--type` implies `--raw` for a binary type,
+  and gave the code 1 for `--append` without past.
+  `--type` strips ANSI codes from any data, and the code is 4.
+- SECURITY.md names the private report of GitHub, and no release branch,
+  which copy-past never had.
 
 ## [3.0.0] - 2026-10-21
 
@@ -113,8 +133,7 @@ and bash 4.4 or newer is needed.
 - **Automatic MIME detection** on `copy`, always on by default:
   - Image magic bytes (PNG / JPEG / GIF / BMP / WebP)
     promote the MIME to `image/<format>`.
-    These signatures cannot occur in plain text by design,
-    so the detection is false-positive-free.
+    Text that starts with `BM` or `GIF8` is taken for an image too.
   - Payloads that begin with `{` or `[`
     and parse cleanly with `jq`
     promote the MIME to `application/json`.
@@ -150,6 +169,8 @@ and bash 4.4 or newer is needed.
   (text only).
 - `--raw` / `-r` on `copy`
   to preserve ANSI escape sequences verbatim.
+- `--debug` / `-d` / `--verbose` on both `copy` and `past`
+  to print structured debug lines on stderr.
 - ANSI/VT escape stripping by default,
   to keep GUI paste targets clean.
   Covers CSI (including private-mode sequences such as `ESC[?25h`),
@@ -189,6 +210,8 @@ and bash 4.4 or newer is needed.
 - `copy` and `past` shell helpers
   with Wayland (`wl-clipboard`) and X11 (`xclip`/`xsel`) support.
 
+[Unreleased]: https://github.com/BMTLab/copy-past/compare/v3.0.1...HEAD
+[3.0.1]: https://github.com/BMTLab/copy-past/releases/tag/v3.0.1
 [3.0.0]: https://github.com/BMTLab/copy-past/releases/tag/v3.0.0
 [2.0.1]: https://github.com/BMTLab/copy-past/releases/tag/v2.0.1
 [2.0.0]: https://github.com/BMTLab/copy-past/releases/tag/v2.0.0
