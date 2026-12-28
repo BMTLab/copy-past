@@ -20,31 +20,25 @@ ls --color=always | copy        # ANSI codes stripped automatically
 > Think of them as `pbcopy` / `pbpaste` for Linux:
 > `echo 'hello' | copy` and `echo "$(past)"`.
 
----
-
 ## Features
 
-| | |
-|---|---|
-| 🖥️ **Wayland & X11** | `wl-clipboard`, `xclip`, or `xsel` (auto-detected) |
-| 🎨 **GUI-friendly** | ANSI escape codes stripped before writing |
+|                             |                                                           |
+| --------------------------- | --------------------------------------------------------- |
+| 🖥️ **Wayland & X11**        | `wl-clipboard`, `xclip`, or `xsel` (auto-detected)        |
+| 🎨 **GUI-friendly**         | ANSI escape codes stripped before writing                 |
 | 🤖 **Smart MIME detection** | Auto-recognises JSON (via `jq`) and PNG/JPEG/GIF/BMP/WebP |
-| 🔒 **Predictable** | Stable exit codes, well-defined error paths |
-| 🧪 **Hermetic test suite** | 250+ bats tests, no real clipboard touched in CI |
-| 📦 **Zero dependencies** | Plain Bash + your existing clipboard backend |
-
----
+| 🔒 **Predictable**          | Stable exit codes, well-defined error paths               |
+| 🧪 **Hermetic test suite**  | 250+ bats tests, no real clipboard touched in CI          |
+| 📦 **Zero dependencies**    | Plain Bash + your existing clipboard backend              |
 
 ## Requirements
 
-* POSIX-like system (Linux, BSD, WSL with X/Wayland).
-* **Bash** 4.4 or newer.
-* At least one clipboard backend:
-  * Wayland: [`wl-clipboard`](https://github.com/bugaevc/wl-clipboard)
-  * X11: `xclip` or `xsel`
-* Optional: `jq` (enables automatic JSON detection).
-
----
+- POSIX-like system (Linux, BSD, WSL with X/Wayland).
+- **Bash** 4.4 or newer.
+- At least one clipboard backend:
+  - Wayland: [`wl-clipboard`](https://github.com/bugaevc/wl-clipboard)
+  - X11: `xclip` or `xsel`
+- Optional: `jq` (enables automatic JSON detection).
 
 ## Installation
 
@@ -64,8 +58,6 @@ sudo ln -s "$PWD/past.sh" /usr/local/bin/past
 
 You can also `source` them in your `~/.bashrc`
 to use `copy` and `past` as shell functions.
-
----
 
 ## Quick start
 
@@ -102,13 +94,11 @@ past | jq .                         # pipe to another tool
 > (the one that survives between apps),
 > not the X11 PRIMARY selection.
 
----
-
 ## Reference
 
 ### `copy`: write to clipboard
 
-```
+```text
 copy [options] [text...]
 echo 'text' | copy
 ```
@@ -135,13 +125,13 @@ so a script, cron or an AI agent can pass text without a terminal.
 
 `copy` inspects the first bytes of the payload by default:
 
-* **PNG / JPEG / GIF / BMP / WebP** are detected by magic bytes.
+- **PNG / JPEG / GIF / BMP / WebP** are detected by magic bytes.
   These signatures cannot occur in plain text by design,
   so the detection has no false-positive risk.
-* **JSON** is detected when the payload starts with `{` or `[`
+- **JSON** is detected when the payload starts with `{` or `[`
   **and** parses cleanly with `jq`.
   Without `jq` the JSON path is skipped silently.
-* Anything else is copied as plain text.
+- Anything else is copied as plain text.
 
 An explicit `--type` / `--json` / `--image`
 always wins over auto-detection,
@@ -167,7 +157,7 @@ and `--no-auto` disables it entirely.
 
 ### `past`: read from clipboard
 
-```
+```text
 past [options]
 ```
 
@@ -195,8 +185,6 @@ Does not append a trailing newline beyond what is already there.
 | `5`  | `PAST_ERR_TYPE_MISMATCH`  | Backend cannot handle the requested MIME type.   |
 | `70` | `PAST_ERR_INTERNAL`       | A bug in past: please report it.                 |
 
----
-
 ## Backend override
 
 Both scripts honour the `COPY_PAST_BACKEND` environment variable:
@@ -223,8 +211,6 @@ Unknown values fail with `COPY_ERR_USAGE` / `PAST_ERR_USAGE`.
 Asking for a non-text MIME on `xsel` fails fast
 with `COPY_ERR_TYPE_MISMATCH` (rc=5).
 
----
-
 ## Debug logging
 
 Pass `-d`, `--debug`, or `--verbose` to either tool
@@ -245,8 +231,6 @@ Values that contain whitespace are wrapped in single quotes.
 
 Without the flag, the tools emit nothing on stderr,
 so existing pipelines are unaffected.
-
----
 
 ## Recipes
 
@@ -271,8 +255,6 @@ alias cpath='pwd | copy'
 alias cline='copy < /dev/stdin'
 ```
 
----
-
 ## Troubleshooting
 
 **`copy: no clipboard backend found`**
@@ -292,8 +274,6 @@ Clipboard access targets the remote session by default.
 For local clipboard, configure X11 forwarding,
 Wayland remoting, or an SSH tunnel
 to a local clipboard service.
-
----
 
 ## Development
 
@@ -315,7 +295,7 @@ and with 16 CPUs or more the tests of each file too;
 
 Test layout:
 
-```
+```text
 tests/
 ├── support/test_helper.bash      # loads fakes, clipboard, runners, debug_log
 ├── unit/
@@ -336,8 +316,6 @@ tests/
     ├── test_regressions.bats     # historical bug-fix pins
     └── test_code_style.bats      # bash -n / shellcheck / shfmt / header card
 ```
-
----
 
 ## License
 

@@ -111,19 +111,19 @@ and bash 4.4 or newer is needed.
 ### Added
 
 - **Automatic MIME detection** on `copy`, always on by default:
-    * Image magic bytes (PNG / JPEG / GIF / BMP / WebP)
-      promote the MIME to `image/<format>`.
-      These signatures cannot occur in plain text by design,
-      so the detection is false-positive-free.
-    * Payloads that begin with `{` or `[`
-      and parse cleanly with `jq`
-      promote the MIME to `application/json`.
-      The JSON path is skipped silently when `jq` is not installed,
-      because we cannot tell valid JSON
-      from a similar-looking string without a real parser.
-    * Auto-detection is suppressed when `--append` is in effect,
-      because mixing the existing clipboard content
-      with a new MIME would be misleading.
+  - Image magic bytes (PNG / JPEG / GIF / BMP / WebP)
+    promote the MIME to `image/<format>`.
+    These signatures cannot occur in plain text by design,
+    so the detection is false-positive-free.
+  - Payloads that begin with `{` or `[`
+    and parse cleanly with `jq`
+    promote the MIME to `application/json`.
+    The JSON path is skipped silently when `jq` is not installed,
+    because we cannot tell valid JSON
+    from a similar-looking string without a real parser.
+  - Auto-detection is suppressed when `--append` is in effect,
+    because mixing the existing clipboard content
+    with a new MIME would be misleading.
 - `--no-auto` on `copy`
   to force `text/plain` regardless of the payload's shape.
 - `--type MIME` on both `copy` and `past`
