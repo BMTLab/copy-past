@@ -82,7 +82,9 @@ SUDO := $(if $(NEEDS_SUDO),sudo,)
 # ─── Colors ──────────────────────────────────────────────────────────────
 
 # Colors go to a terminal alone, and never under NO_COLOR: a script and an agent read plain text.
-# make sets MAKE_TERMOUT where its stdout is a terminal.
+# make sets MAKE_TERMOUT where its stdout is a terminal, and hands it to each make that it starts,
+# also to one whose output goes into a pipe. So no recipe gets it, and each make looks for itself.
+unexport MAKE_TERMOUT
 ifneq ($(if $(strip $(NO_COLOR)),,$(MAKE_TERMOUT)),)
   C_RESET  := \033[0m
   C_BOLD   := \033[1m
