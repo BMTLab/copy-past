@@ -9,8 +9,11 @@
 # ╚══════════════════════════════════════════════════════════════════════╝
 
 # ─── Project metadata ────────────────────────────────────────────────────
+# Before GNU make 4.3, as in the 3.81 of macOS, a bare number sign inside $(...) starts a comment,
+# and make stops at the call that it cuts off. A variable that holds the sign works in every version.
+HASH            := \#
 PROJECT_NAME    := copy-past
-PROJECT_VERSION := $(shell awk '/^# Version: [0-9]+\.[0-9]+\.[0-9]+/ { print $$3; exit }' copy.sh)
+PROJECT_VERSION := $(shell awk '/^$(HASH) Version: [0-9]+\.[0-9]+\.[0-9]+/ { print $$3; exit }' copy.sh)
 SCRIPTS         := copy.sh past.sh
 TEST_FILES      := $(wildcard tests/support/*.bash tests/*/*.bats)
 

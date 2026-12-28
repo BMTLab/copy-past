@@ -32,3 +32,17 @@ load '../support/test_helper.bash'
   ((status == 0))
   [[ -n "${output}" && "${output}" != *$'\e'* ]]
 }
+
+# Regression: a make before 4.3, as on macOS, took the number sign of the search for a comment.
+@test "make version prints the version of the programs" {
+  # Arrange
+  local expected
+  expected="$(sed -n 's/^# Version: //p' "${COPY_PAST_ROOT}/copy.sh")"
+
+  # Act
+  run --separate-stderr make --no-print-directory -C "${COPY_PAST_ROOT}" version
+
+  # Assert
+  ((status == 0))
+  [[ -n "${expected}" && "${output}" == "${expected}" ]]
+}

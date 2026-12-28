@@ -30,6 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   which used to go on with its next pass.
   `$?` stays 130, and a parent that reads the status itself
   sees that SIGINT ended the program.
+- The Makefile runs under GNU make 3.81, the `make` of macOS, again.
+  Each target, `make install` too, used to end with an error there.
 
 ## [3.0.0] - 2026-10-21
 
