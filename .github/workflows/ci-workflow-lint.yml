@@ -149,7 +149,7 @@ jobs:
       # they check that each pinned commit belongs to its action
       # and matches the version in its comment.
       - name: 🌈 zizmor
-        uses: zizmorcore/zizmor-action@7bb00a7818c4d515db0e8288a84e3d9d643647d0 # v0.10.0-rc1
+        uses: zizmorcore/zizmor-action@1e39f8d373aa54ec2f761ee0c382a90848d21b38 # v0.10.0-rc1
         with:
           # The pedantic persona reports code smells too,
           # such as a permission without a comment.
